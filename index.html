@@ -165,42 +165,11 @@
                 flex: 1 1 180px;
             }
 
-        /* 作業ボタン：個別カラー */
-        .btn-plot {
+        .btn-work {
             background: #2563eb;
         }
 
-        .btn-name {
-            background: #3b82f6;
-        }
-
-        .btn-3d {
-            background: #0ea5e9;
-        }
-
-        .btn-senga {
-            background: #8b5cf6;
-        }
-
-        .btn-gion {
-            background: #a855f7;
-        }
-
-        .btn-color {
-            background: #ec4899;
-        }
-
-        .btn-text {
-            background: #f59e0b;
-        }
-
-            .btn-plot:hover,
-            .btn-name:hover,
-            .btn-3d:hover,
-            .btn-senga:hover,
-            .btn-gion:hover,
-            .btn-color:hover,
-            .btn-text:hover {
+            .btn-work:hover {
                 filter: brightness(0.9);
             }
 
@@ -209,16 +178,8 @@
             background: #22c55e;
         }
 
-        .btn-bath {
-            background: #06b6d4;
-        }
-
         .btn-outing {
             background: #14b8a6;
-        }
-
-        .btn-meal {
-            background: #f97316;
         }
 
         .btn-exercise {
@@ -234,9 +195,7 @@
         }
 
             .btn-game:hover,
-            .btn-bath:hover,
             .btn-outing:hover,
-            .btn-meal:hover,
             .btn-exercise:hover,
             .btn-job:hover,
             .btn-secret:hover {
@@ -332,33 +291,6 @@
             margin: 0.25rem 0;
         }
 
-        .mode-tabs {
-            display: flex;
-            gap: 0.35rem;
-            flex: 0 0 auto;
-        }
-
-        .mode-tab {
-            border: 1px solid rgba(255,255,255,0.25);
-            background: rgba(0,0,0,0.15);
-            color: #fff;
-            border-radius: 999px;
-            padding: 0.25rem 0.6rem;
-            font-size: 0.85rem;
-            cursor: pointer;
-            user-select: none;
-            transition: filter 0.2s, background 0.2s;
-            white-space: nowrap;
-        }
-
-            .mode-tab:hover {
-                filter: brightness(0.95);
-            }
-
-            .mode-tab.active {
-                background: rgba(255,255,255,0.18);
-                border-color: rgba(255,255,255,0.45);
-            }
 
         /* テーブル（残り高さを使ってスクロール） */
         .table-container {
@@ -490,23 +422,15 @@
 
             <div class="controls">
 
-                <!-- お絵描き -->
+                <!-- お絵描き（作業ボタン1つに統合） -->
                 <div class="category" id="cat-drawall" data-collapsed="false">
                     <div class="category-header" onclick="toggleCategory('cat-drawall')">
                         <span class="category-title">お絵描き</span>
                         <span class="category-arrow">▼</span>
                     </div>
                     <div class="category-body">
-                        <div class="draw-row row3">
-                            <button class="btn-plot" onclick="StartPlot()">プロット作業</button>
-                            <button class="btn-name" onclick="StartName()">ネーム作業</button>
-                            <button class="btn-3d" onclick="Start3D()">3D作業</button>
-                        </div>
-                        <div class="draw-row row4">
-                            <button class="btn-senga" onclick="StartSenga()">線画作業</button>
-                            <button class="btn-gion" onclick="StartGionDousen()">擬音・動線作業</button>
-                            <button class="btn-color" onclick="StartColor()">色塗り作業</button>
-                            <button class="btn-text" onclick="StartText()">テキスト作業</button>
+                        <div class="controls-group">
+                            <button class="btn-work" onclick="startCategoryWork('work','作業')">作業</button>
                         </div>
                     </div>
                 </div>
@@ -520,12 +444,10 @@
                     <div class="category-body">
                         <div class="draw-row row3">
                             <button class="btn-game" onclick="startDaily('game','ゲーム')">ゲーム</button>
-                            <button class="btn-bath" onclick="startDaily('bath','お風呂')">お風呂</button>
                             <button class="btn-outing" onclick="startDaily('outing','お出かけ')">お出かけ</button>
+                            <button class="btn-exercise" onclick="startDaily('exercise','運動')">運動</button>
                         </div>
                         <div class="draw-row row4">
-                            <button class="btn-meal" onclick="startDaily('meal','ごはん')">ごはん</button>
-                            <button class="btn-exercise" onclick="startDaily('exercise','運動')">運動</button>
                             <button class="btn-job" onclick="startDaily('job','お仕事')">お仕事</button>
                             <button class="btn-secret" onclick="startDaily('secret','秘密')">秘密</button>
                         </div>
@@ -566,38 +488,18 @@
                         <div>総休憩時間（実績）: <span id="totalBreak">00:00:00</span></div>
                         <div>残休憩時間: <span id="remainRest">00:00:00</span></div>
                         <div>総一時停止時間: <span id="totalPaused">00:00:00</span></div>
-
-                        <div style="margin-top:0.6rem; padding-top:0.6rem; border-top:1px solid rgba(255,255,255,0.15);">
-                            <div id="switchTitle" style="margin-bottom:0.35rem;">表示：お絵描き</div>
-                            <div class="mode-tabs">
-                                <div class="mode-tab" id="tab-draw" onclick="setStatsMode('draw')">お絵描き</div>
-                                <div class="mode-tab" id="tab-daily" onclick="setStatsMode('daily')">日常</div>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
                 <div class="stats-panel" id="panel-switch" data-collapsed="false">
                     <div class="stats-panel-header" onclick="togglePanel('panel-switch')">
-                        <span class="stats-panel-title">詳細</span>
+                        <span class="stats-panel-title">日常の集計</span>
                         <span class="stats-panel-arrow">▼</span>
                     </div>
                     <div class="stats-panel-body">
-                        <div id="stats-draw">
-                            <div>プロット作業時間: <span id="timePlot">00:00:00</span></div>
-                            <div>ネーム作業時間: <span id="timeName">00:00:00</span></div>
-                            <div>3D作業時間: <span id="time3D">00:00:00</span></div>
-                            <div>線画作業時間: <span id="timeSenga">00:00:00</span></div>
-                            <div>擬音・動線作業時間: <span id="timeGion">00:00:00</span></div>
-                            <div>色塗り作業時間: <span id="timeColor">00:00:00</span></div>
-                            <div>テキスト作業時間: <span id="timeText">00:00:00</span></div>
-                        </div>
-
-                        <div id="stats-daily" style="display:none;">
+                        <div id="stats-daily">
                             <div>総ゲーム時間: <span id="totalGame">00:00:00</span></div>
-                            <div>総お風呂時間: <span id="totalBath">00:00:00</span></div>
                             <div>総お出かけ時間: <span id="totalOuting">00:00:00</span></div>
-                            <div>総ごはん時間: <span id="totalMeal">00:00:00</span></div>
                             <div>総運動時間: <span id="totalExercise">00:00:00</span></div>
                             <div>総お仕事時間: <span id="totalJob">00:00:00</span></div>
                             <div>総秘密時間: <span id="totalSecret">00:00:00</span></div>
@@ -640,9 +542,7 @@
         let currentCategoryLabel = "";
         let currentDailyLabel = "";
 
-        let statsMode = "draw";
-
-        const DAILY_KEYS = new Set(["game", "bath", "outing", "meal", "exercise", "job", "secret"]);
+        const DAILY_KEYS = new Set(["game", "outing", "exercise", "job", "secret"]);
 
         function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -801,9 +701,7 @@
             if (t === "break") return "休憩";
             if (t === "paused") return "一時停止";
             if (t === "game") return "ゲーム";
-            if (t === "bath") return "お風呂";
             if (t === "outing") return "お出かけ";
-            if (t === "meal") return "ごはん";
             if (t === "exercise") return "運動";
             if (t === "job") return "お仕事";
             if (t === "secret") return "秘密";
@@ -930,10 +828,8 @@
             let totalWork = 0, totalBreak = 0, totalPaused = 0;
 
             let totalsDaily = {
-                game: 0, bath: 0, outing: 0, meal: 0, exercise: 0, job: 0, secret: 0
+                game: 0, outing: 0, exercise: 0, job: 0, secret: 0
             };
-
-            let catTotals = { plot: 0, name: 0, d3: 0, senga: 0, gion: 0, color: 0, text: 0 };
 
             logs.forEach(log => {
                 if (!log.start) return;
@@ -949,8 +845,6 @@
 
                 if (log.type === "work") {
                     totalWork += diff;
-                    const key = log.categoryKey;
-                    if (key && catTotals.hasOwnProperty(key)) catTotals[key] += diff;
                 } else if (log.type === "break") {
                     totalBreak += diff;
                 } else if (log.type === "paused") {
@@ -965,9 +859,7 @@
             document.getElementById("totalPaused").textContent = format(totalPaused);
 
             document.getElementById("totalGame").textContent = format(totalsDaily.game);
-            document.getElementById("totalBath").textContent = format(totalsDaily.bath);
             document.getElementById("totalOuting").textContent = format(totalsDaily.outing);
-            document.getElementById("totalMeal").textContent = format(totalsDaily.meal);
             document.getElementById("totalExercise").textContent = format(totalsDaily.exercise);
             document.getElementById("totalJob").textContent = format(totalsDaily.job);
             document.getElementById("totalSecret").textContent = format(totalsDaily.secret);
@@ -993,38 +885,6 @@
             if (remain < 0) remain = 0;
             document.getElementById("remainRest").textContent = format(Math.floor(remain));
 
-            document.getElementById("timePlot").textContent = format(catTotals.plot);
-            document.getElementById("timeName").textContent = format(catTotals.name);
-            document.getElementById("time3D").textContent = format(catTotals.d3);
-            document.getElementById("timeSenga").textContent = format(catTotals.senga);
-            document.getElementById("timeGion").textContent = format(catTotals.gion);
-            document.getElementById("timeColor").textContent = format(catTotals.color);
-            document.getElementById("timeText").textContent = format(catTotals.text);
-        }
-
-        function setStatsMode(mode) {
-            statsMode = (mode === "daily") ? "daily" : "draw";
-
-            const tabDraw = document.getElementById("tab-draw");
-            const tabDaily = document.getElementById("tab-daily");
-            const title = document.getElementById("switchTitle");
-            const drawBlock = document.getElementById("stats-draw");
-            const dailyBlock = document.getElementById("stats-daily");
-
-            if (statsMode === "draw") {
-                tabDraw.classList.add("active");
-                tabDaily.classList.remove("active");
-                title.textContent = "表示：お絵描き";
-                drawBlock.style.display = "block";
-                dailyBlock.style.display = "none";
-            } else {
-                tabDaily.classList.add("active");
-                tabDraw.classList.remove("active");
-                title.textContent = "表示：日常";
-                drawBlock.style.display = "none";
-                dailyBlock.style.display = "block";
-            }
-            localStorage.setItem("workTimerStatsMode", statsMode);
         }
 
         function save() {
@@ -1045,8 +905,6 @@
                 if (!el) return;
                 localStorage.setItem("workTimerPanel_" + id, el.dataset.collapsed === "true" ? "1" : "0");
             });
-
-            localStorage.setItem("workTimerStatsMode", statsMode);
         }
 
         function load() {
@@ -1079,9 +937,6 @@
                 if (!el) return;
                 el.dataset.collapsed = (v === "1") ? "true" : "false";
             });
-
-            const savedMode = localStorage.getItem("workTimerStatsMode");
-            if (savedMode === "daily" || savedMode === "draw") statsMode = savedMode;
 
             if (logs.length > 0) {
                 let last = logs[logs.length - 1];
@@ -1133,15 +988,6 @@
 
         function startCategoryWork(categoryKey, label) { changeState("work", categoryKey, label); }
 
-        function StartPlot() { startCategoryWork("plot", "プロット作業"); }
-        function StartName() { startCategoryWork("name", "ネーム作業"); }
-        function Start3D() { startCategoryWork("d3", "3D作業"); }
-
-        function StartSenga() { startCategoryWork("senga", "線画作業"); }
-        function StartGionDousen() { startCategoryWork("gion", "擬音・動線作業"); }
-        function StartColor() { startCategoryWork("color", "色塗り作業"); }
-        function StartText() { startCategoryWork("text", "テキスト作業"); }
-
         function toggleCategory(id) {
             const el = document.getElementById(id);
             if (!el) return;
@@ -1166,8 +1012,6 @@
         }
 
         load();
-        setStatsMode(statsMode);
-
         renderLog();
         renderStats();
         setInterval(() => { renderStats(); }, 1000);
