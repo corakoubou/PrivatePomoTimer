@@ -153,7 +153,7 @@
             }
         }
 
-        /* その他は折り返し */
+        /* 作業用のボタン群は折り返し */
         .controls-group {
             display: flex;
             flex-wrap: wrap;
@@ -202,7 +202,7 @@
                 filter: brightness(0.9);
             }
 
-        /* その他ボタン */
+        /* その他ボタン（作業用） */
         .btn-pause {
             background: #6c757d;
         }
@@ -229,6 +229,15 @@
 
         .btn-log:hover {
             background: #138496;
+        }
+
+        /* 睡眠ボタン */
+        .btn-sleep {
+            background: #8b5cf6;
+        }
+
+        .btn-sleep:hover {
+            filter: brightness(0.9);
         }
 
         .btn-reset:hover {
@@ -422,19 +431,6 @@
 
             <div class="controls">
 
-                <!-- お絵描き（作業ボタン1つに統合） -->
-                <div class="category" id="cat-drawall" data-collapsed="false">
-                    <div class="category-header" onclick="toggleCategory('cat-drawall')">
-                        <span class="category-title">お絵描き</span>
-                        <span class="category-arrow">▼</span>
-                    </div>
-                    <div class="category-body">
-                        <div class="controls-group">
-                            <button class="btn-work" onclick="startCategoryWork('work','作業')">作業</button>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- 日常（上3 / 下4） -->
                 <div class="category" id="cat-daily" data-collapsed="false">
                     <div class="category-header" onclick="toggleCategory('cat-daily')">
@@ -450,18 +446,20 @@
                         <div class="draw-row row4">
                             <button class="btn-job" onclick="startDaily('job','お仕事')">お仕事</button>
                             <button class="btn-secret" onclick="startDaily('secret','秘密')">秘密</button>
+                            <button class="btn-sleep" onclick="startDaily('sleep','睡眠')">睡眠</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- その他 -->
-                <div class="category" id="cat-other" data-collapsed="false">
-                    <div class="category-header" onclick="toggleCategory('cat-other')">
-                        <span class="category-title">その他</span>
+                <!-- 作業用 -->
+                <div class="category" id="cat-work" data-collapsed="false">
+                    <div class="category-header" onclick="toggleCategory('cat-work')">
+                        <span class="category-title">作業用</span>
                         <span class="category-arrow">▼</span>
                     </div>
                     <div class="category-body">
                         <div class="controls-group">
+                            <button class="btn-work" onclick="startCategoryWork('work','作業')">作業</button>
                             <button class="btn-pause" onclick="pauseTimer()">一時停止</button>
                             <button class="btn-away" onclick="startBreak()">休憩</button>
                             <button class="btn-log" onclick="logWork()">作業記録</button>
@@ -503,6 +501,7 @@
                             <div>総運動時間: <span id="totalExercise">00:00:00</span></div>
                             <div>総お仕事時間: <span id="totalJob">00:00:00</span></div>
                             <div>総秘密時間: <span id="totalSecret">00:00:00</span></div>
+                            <div>総睡眠時間: <span id="totalSleep">00:00:00</span></div>
                         </div>
                     </div>
                 </div>
@@ -542,7 +541,7 @@
         let currentCategoryLabel = "";
         let currentDailyLabel = "";
 
-        const DAILY_KEYS = new Set(["game", "outing", "exercise", "job", "secret"]);
+        const DAILY_KEYS = new Set(["game", "outing", "exercise", "job", "secret", "sleep"]);
 
         function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -705,6 +704,7 @@
             if (t === "exercise") return "運動";
             if (t === "job") return "お仕事";
             if (t === "secret") return "秘密";
+            if (t === "sleep") return "睡眠";
             return t;
         }
 
@@ -828,7 +828,7 @@
             let totalWork = 0, totalBreak = 0, totalPaused = 0;
 
             let totalsDaily = {
-                game: 0, outing: 0, exercise: 0, job: 0, secret: 0
+                game: 0, outing: 0, exercise: 0, job: 0, secret: 0, sleep: 0
             };
 
             logs.forEach(log => {
@@ -863,6 +863,7 @@
             document.getElementById("totalExercise").textContent = format(totalsDaily.exercise);
             document.getElementById("totalJob").textContent = format(totalsDaily.job);
             document.getElementById("totalSecret").textContent = format(totalsDaily.secret);
+            document.getElementById("totalSleep").textContent = format(totalsDaily.sleep);
 
             let cont = 0;
             if (state === "work" && contStart) {
@@ -894,7 +895,7 @@
             localStorage.setItem("workTimerCurrentCategoryLabel", currentCategoryLabel);
             localStorage.setItem("workTimerCurrentDailyLabel", currentDailyLabel);
 
-            ["cat-drawall", "cat-daily", "cat-other"].forEach(id => {
+            ["cat-daily", "cat-work"].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 localStorage.setItem("workTimerCollapse_" + id, el.dataset.collapsed === "true" ? "1" : "0");
@@ -922,7 +923,7 @@
             let dl = localStorage.getItem("workTimerCurrentDailyLabel");
             if (dl !== null) currentDailyLabel = dl;
 
-            ["cat-drawall", "cat-daily", "cat-other"].forEach(id => {
+            ["cat-daily", "cat-work"].forEach(id => {
                 const v = localStorage.getItem("workTimerCollapse_" + id);
                 if (v === null) return;
                 const el = document.getElementById(id);
